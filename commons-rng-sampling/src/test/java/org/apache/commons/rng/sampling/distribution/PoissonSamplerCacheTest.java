@@ -305,7 +305,17 @@ class PoissonSamplerCacheTest {
         Assertions.assertFalse(cache.withinRange(min - 1));
         Assertions.assertTrue(cache.withinRange(min));
         Assertions.assertTrue(cache.withinRange(max));
+        Assertions.assertTrue(cache.withinRange(cache.getMaxMean()));
+        Assertions.assertFalse(cache.withinRange(Math.nextUp(cache.getMaxMean())));
+        Assertions.assertFalse(cache.withinRange(max + 1));
         Assertions.assertFalse(cache.withinRange(max + 10));
+        Assertions.assertFalse(cache.withinRange(Double.NaN));
+        Assertions.assertFalse(cache.withinRange(Double.POSITIVE_INFINITY));
+
+        final PoissonSamplerCache empty = createPoissonSamplerCache(0, 0);
+        Assertions.assertFalse(empty.withinRange(Double.NaN));
+        Assertions.assertFalse(empty.withinRange(PoissonSampler.PIVOT));
+        Assertions.assertFalse(empty.withinRange(Double.POSITIVE_INFINITY));
     }
 
     // Edge cases for creating a Poisson sampler
@@ -323,6 +333,10 @@ class PoissonSamplerCacheTest {
         final PoissonSamplerCache cache = createPoissonSamplerCache();
         Assertions.assertThrows(IllegalArgumentException.class,
             () -> cache.createSharedStateSampler(rng, mean));
+
+        final PoissonSamplerCache empty = createPoissonSamplerCache(0, 0);
+        Assertions.assertThrows(IllegalArgumentException.class,
+            () -> empty.createSharedStateSampler(rng, mean));
     }
 
     // Sampling tests

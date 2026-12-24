@@ -214,15 +214,19 @@ public class PoissonSamplerCache {
         if (mean < PoissonSampler.PIVOT) {
             return SmallMeanPoissonSampler.of(rng, mean);
         }
-        if (mean > maxN) {
+        if (mean >= maxN + 1) {
             // Outside the range of the cache.
             // This avoids extra parameter checks and handles the case when
             // the cache is empty or if Math.floor(mean) is not an integer.
             return LargeMeanPoissonSampler.of(rng, mean);
         }
+        // Handle NaN
+        if (Double.isNaN(mean)) {
+            throw new IllegalArgumentException("mean is NaN");
+        }
 
-        // Convert the mean into an integer.
-        final int n = (int) Math.floor(mean);
+        // Convert the mean into an integer. Here PIVOT <= mean < maxN+1.
+        final int n = (int) mean;
         if (n < minN) {
             // Outside the lower range of the cache.
             return LargeMeanPoissonSampler.of(rng, mean);
@@ -255,13 +259,13 @@ public class PoissonSamplerCache {
      * @return true, if within the cache range
      */
     public boolean withinRange(double mean) {
-        if (mean < PoissonSampler.PIVOT) {
-            // Construction is optimal
-            return true;
+        if (mean >= PoissonSampler.PIVOT) {
+            // Convert the mean into an integer.
+            final int n = (int) Math.floor(mean);
+            return n <= maxN && n >= minN;
         }
-        // Convert the mean into an integer.
-        final int n = (int) Math.floor(mean);
-        return n <= maxN && n >= minN;
+        // Construction is optimal if not NaN
+        return mean == mean;
     }
 
     /**
