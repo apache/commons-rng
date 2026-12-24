@@ -210,7 +210,7 @@ public final class ZetaSampler {
      * @param rng Generator of uniformly distributed random numbers.
      * @param exponent Exponent.
      * @return the sampler
-     * @throws IllegalArgumentException if {@code exponent <= 1} or is non-finite.
+     * @throws IllegalArgumentException if {@code exponent <= 1} or is NaN.
      */
     public static SharedStateDiscreteSampler of(UniformRandomProvider rng,
                                                 double exponent) {
