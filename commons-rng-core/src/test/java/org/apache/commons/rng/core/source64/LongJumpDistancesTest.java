@@ -32,11 +32,20 @@ import org.junit.jupiter.params.provider.ValueSource;
  */
 class LongJumpDistancesTest {
     @ParameterizedTest
-    @ValueSource(doubles = {-1, -123e45,
-        Double.POSITIVE_INFINITY, Double.NaN, Double.NEGATIVE_INFINITY})
+    @MethodSource
     void testWriteUnsignedIntegerThrows(double x) {
         final long[] result = new long[1];
         Assertions.assertThrows(IllegalArgumentException.class, () -> LongJumpDistances.writeUnsignedInteger(x, result));
+    }
+
+    static DoubleStream testWriteUnsignedIntegerThrows() {
+        return DoubleStream.of(-1, -123e45,
+            Double.POSITIVE_INFINITY, Double.NaN, Double.NEGATIVE_INFINITY,
+            // Negative NaNs
+            Double.longBitsToDouble(0xfff8_0000_0000_0000L),
+            Double.longBitsToDouble(0xffff_ffff_ffff_ffffL),
+            Double.longBitsToDouble(0xfff0_0000_0000_0001L)
+        );
     }
 
     @ParameterizedTest

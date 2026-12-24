@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.SplittableRandom;
 import java.util.stream.DoubleStream;
 import java.util.stream.DoubleStream.Builder;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -32,11 +33,20 @@ import org.junit.jupiter.params.provider.ValueSource;
  */
 class IntJumpDistancesTest {
     @ParameterizedTest
-    @ValueSource(doubles = {-1, -123e45,
-        Double.POSITIVE_INFINITY, Double.NaN, Double.NEGATIVE_INFINITY})
+    @MethodSource
     void testWriteUnsignedIntegerThrows(double x) {
         final int[] result = new int[2];
         Assertions.assertThrows(IllegalArgumentException.class, () -> IntJumpDistances.writeUnsignedInteger(x, result));
+    }
+
+    static DoubleStream testWriteUnsignedIntegerThrows() {
+        return DoubleStream.of(-1, -123e45,
+            Double.POSITIVE_INFINITY, Double.NaN, Double.NEGATIVE_INFINITY,
+            // Negative NaNs
+            Double.longBitsToDouble(0xfff8_0000_0000_0000L),
+            Double.longBitsToDouble(0xffff_ffff_ffff_ffffL),
+            Double.longBitsToDouble(0xfff0_0000_0000_0001L)
+        );
     }
 
     @ParameterizedTest

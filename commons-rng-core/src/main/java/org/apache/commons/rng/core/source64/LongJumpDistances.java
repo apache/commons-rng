@@ -112,10 +112,11 @@ final class LongJumpDistances {
 
         // Large positive integer, infinity or NaN.
         // Extract significand (with implicit leading 1 bit) and exponent.
+        // Mask the bits to remove the sign and identify negative NaN.
         // Note: sign is +1; exponent is non-zero.
         // See IEEE 754 format conversion description in
         // Double.longBitsToDouble.
-        final long bits = Double.doubleToRawLongBits(value);
+        final long bits = Double.doubleToRawLongBits(value) & Long.MAX_VALUE;
         final int exponent = (int) (bits >> 52) - 1075;
 
         // Check if finite
