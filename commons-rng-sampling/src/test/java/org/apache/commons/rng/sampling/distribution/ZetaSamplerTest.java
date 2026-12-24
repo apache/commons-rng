@@ -34,7 +34,7 @@ class ZetaSamplerTest {
      * Test the constructor with an {@code exponent <= 1}.
      */
     @ParameterizedTest
-    @ValueSource(doubles = {-1, 0, 1, Double.NaN})
+    @ValueSource(doubles = {-1, 0, 1, Double.POSITIVE_INFINITY, Double.NaN})
     void testConstructorThrowsWithBadExponent(double s) {
         final UniformRandomProvider rng = RandomAssert.seededRNG();
         Assertions.assertThrows(IllegalArgumentException.class,

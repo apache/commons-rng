@@ -214,7 +214,7 @@ public final class ZetaSampler {
      */
     public static SharedStateDiscreteSampler of(UniformRandomProvider rng,
                                                 double exponent) {
-        InternalUtils.requireRangeClosed(MIN_EXPONENT, Double.POSITIVE_INFINITY, exponent, "exponent");
+        InternalUtils.requireRangeClosed(MIN_EXPONENT, Double.MAX_VALUE, exponent, "exponent");
         return exponent <= REJECTION_EXPONENT ?
             new RejectionZetaSampler(rng, exponent) :
             LargeExponentZetaSampler.INSTANCE;
