@@ -56,6 +56,17 @@ If the output is not quite correct, check for invisible trailing spaces!
     <release version="1.8" date="TBD" description="
 New features, updates and bug fixes (requires Java 8).
 ">
+      <action dev="aherbert" type="fix" due-to="w15115">
+        "PoissonSamplerCache": Raise an IllegalArgumentException if creating a sampler
+        with a NaN mean when the cache is not used. Fixes previous behaviour which
+        would raise a NullPointerException. Return false for a NaN mean when checking
+        if the cache can minimize sampler construction cost.
+      </action>
+      <action dev="aherbert" type="improvement" due-to="w15115">
+        Handle negative NaN bit patterns for jump distances when computing the integer
+        representation of a double jump distance. This updated a code path not
+        reachable via the public API.
+      </action>
       <action dev="aherbert" type="fix" due-to="Security scan, Alex Herbert" issue="RNG-195">
         "DirichletSampler": Avoid unbouded recursion for extremely small or large
         concentration parameters which created stack overflow errors.
