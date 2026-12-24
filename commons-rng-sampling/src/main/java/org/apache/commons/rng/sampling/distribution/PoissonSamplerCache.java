@@ -214,8 +214,8 @@ public class PoissonSamplerCache {
         if (mean < PoissonSampler.PIVOT) {
             return SmallMeanPoissonSampler.of(rng, mean);
         }
-        if (mean > maxN) {
-            // Outside the range of the cache.
+        if (values == null || !(mean < maxN + 1)) {
+            // Outside the range of the cache (or empty cache / NaN).
             // This avoids extra parameter checks and handles the case when
             // the cache is empty or if Math.floor(mean) is not an integer.
             return LargeMeanPoissonSampler.of(rng, mean);
@@ -259,9 +259,7 @@ public class PoissonSamplerCache {
             // Construction is optimal
             return true;
         }
-        // Convert the mean into an integer.
-        final int n = (int) Math.floor(mean);
-        return n <= maxN && n >= minN;
+        return values != null && mean >= minN && mean < maxN + 1;
     }
 
     /**
