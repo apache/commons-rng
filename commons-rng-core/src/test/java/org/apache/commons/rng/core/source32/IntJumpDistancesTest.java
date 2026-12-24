@@ -40,6 +40,14 @@ class IntJumpDistancesTest {
     }
 
     @ParameterizedTest
+    @ValueSource(longs = {0xfff8_0000_0000_0000L, 0xffff_ffff_ffff_ffffL, 0xfff0_0000_0000_0001L})
+    void testWriteUnsignedIntegerThrowsForNegativeNaN(long bits) {
+        final double x = Double.longBitsToDouble(bits);
+        final int[] result = new int[2];
+        Assertions.assertThrows(IllegalArgumentException.class, () -> IntJumpDistances.writeUnsignedInteger(x, result));
+    }
+
+    @ParameterizedTest
     @ValueSource(doubles = {0, 0.5, 1, 2, 1.23, 14, 1234L << 30,
         0x1p16, 0x1p32, 0x1.0p52, 0x1.0p56, 0x1.p63, 0x1p66, 0x1.0p128, 0x1p512, 0x1.0p1023,
         1.25687e6, 4.5828e34, 5.678923e190, 9.23678268423647e74,

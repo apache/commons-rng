@@ -115,7 +115,7 @@ final class IntJumpDistances {
         // Note: sign is +1; exponent is non-zero.
         // See IEEE 754 format conversion description in
         // Double.longBitsToDouble.
-        final long bits = Double.doubleToRawLongBits(value);
+        final long bits = Double.doubleToLongBits(value);
         final int exponent = (int) (bits >> 52) - 1075;
 
         // Check if finite
